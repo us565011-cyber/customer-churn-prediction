@@ -47,7 +47,7 @@ The model catches about 71% of customers who actually churn.
 
 ## Live App
 
-Try the app here: [APP LINK YAHAN DALO]
+Try the app here: https://customer-churn-prediction-cwvwukyjagefd2hkd3g2vt.streamlit.app/
 
 Enter customer details, click **Predict**, and the app shows the churn probability and a risk message.
 
