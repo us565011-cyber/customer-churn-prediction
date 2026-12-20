@@ -81,3 +81,29 @@ if st.button("Predict"):
         st.success("Customer nahi jayega")
 
     st.write(f"Churn probability: {prob * 100:.2f}%")
+# ---------- Part 3: Bulk CSV Prediction ----------
+
+st.header("Bulk Prediction (CSV Upload)")
+
+uploaded_file = st.file_uploader("CSV file upload karo", type=["csv"])
+
+if uploaded_file is not None:
+    bulk_df = pd.read_csv(uploaded_file)
+    data = bulk_df.copy()
+    data = data.drop(columns=[c for c in ["customerID", "Churn"] if c in data.columns])
+    if "TotalCharges" in data.columns:
+        data["TotalCharges"] = pd.to_numeric(data["TotalCharges"], errors="coerce").fillna(0)
+    data = pd.get_dummies(data)
+    data = data.reindex(columns=columns, fill_value=0).astype(float)
+    data_scaled = scaler.transform(data)
+    probs = model.predict_proba(data_scaled)[:, 1]
+    result_df = bulk_df.copy()
+    result_df["Churn_Prediction"] = ["Yes" if p >= 0.35 else "No" for p in probs]
+    result_df["Churn_Probability"] = probs.round(4)
+    st.dataframe(result_df)
+    st.download_button(
+        label="Result CSV download karo",
+        data=result_df.to_csv(index=False).encode("utf-8"),
+        file_name="churn_predictions.csv",
+        mime="text/csv",
+    )
