@@ -51,6 +51,8 @@ Try the app here: https://customer-churn-prediction-cwvwukyjagefd2hkd3g2vt.strea
 
 Enter customer details, click **Predict**, and the app shows the churn probability and a risk message.
 
+You can also upload a CSV file for bulk prediction and download the results with churn probability for each customer.
+
 ## How to Run
 
 1. Clone the repo
